@@ -248,7 +248,7 @@ eth0      Link encap:Ethernet  HWaddr 00:da:bc:de:02:11
 Set up PPC virtual machine
 --------------------------
 
-It is same to the ARM's case; crossbuild PPC kernel on x86 and run qemu with a set of proper configurations. PPC VM image is available at [[here|]]
+It is same to the ARM's case; crossbuild PPC kernel on x86 and run qemu with a set of proper configurations. PPC VM image is available at [[here|https://drive.google.com/open?id=1amJ3YNxUxzEaBj9K-lk2G2tHGDX9r8ub]]
 
 ```
 $ sudo apt-get install qemu-system-ppc
