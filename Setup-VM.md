@@ -27,7 +27,7 @@ Prepare for the setup
 - Let's start with updating apt repository and install some utilities:
 ```
 $ sudo apt-get update
-$ sudo apt-get install build-essential git curl
+$ sudo apt-get install build-essential libssl-dev libncurses5w-dev git curl
 ```
 
 - Download following files and place them in the same directory on the host.
@@ -44,9 +44,14 @@ $ ls
 arm.img     popcorn-kernel.tar.gz   x86.img
 ```
 
-- Unzipping the kernel source will give a bare git repository `popcorn-kernel.git`.
+- Unzipping the kernel source will give a bare git repository `popcorn-kernel.git`
 ```
 $ tar -xzf popcorn-kernel.tar.gz
+```
+
+- You can also directly clone from the source from github:
+```
+$ git clone https://github.com/ssrg-vt/popcorn-rack.git
 ```
 
 Set up the host network interface
@@ -179,7 +184,7 @@ Set up ARM virtual machine
 
 The overall procedure for ARM is very similar to that on x86. The only difference is, we need to cross-compile the ARM kernel from the host. To this end, install the crossbuild suite first, cross-compile the kernel, and boot the ARM VM using the kernel. https://wiki.debian.org/CrossToolchains describes the in-depth guide to install crossbuild suite in various Debian distributions. We will here follow the steps for Debian Jessie. Please refer to the Internet documents for installing the crossbuild toolchain on your Linux distribution.
 
-- On Ubuntu (x86-64), you can simply install the `gcc-aarch64-linux-gnu` package to get the toolchain. Congraturation!
+- On Ubuntu (x86-64), you can simply install the `gcc-aarch64-linux-gnu` package to get the toolchain. Congratulation!
 
 - Installing on Debian is not that simple as Debian removed the suites from its repository. Firstly, create `/etc/apt/sources.list.d/crosstools.list` with the following repository info:
 ```
