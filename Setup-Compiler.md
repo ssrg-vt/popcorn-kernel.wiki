@@ -92,6 +92,7 @@ $ scp ep_aarch64 ep_x86-64 popcorn@10.4.4.101:
 popcorn@x86~$ cp ep_x86-64 ep
 popcorn@arm~$ cp ep_aarch64 ep
 ```
+- **DO NOT** use soft-link nor hard-link for setting up the executable. Popcorn is so fragile for now that doing that may disallow the thread migration.
 
 - Now, you can run the program on node 0:
 ```
