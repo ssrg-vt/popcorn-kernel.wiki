@@ -126,7 +126,7 @@ $ git clone popcorn-kernel.git linux-x86
 $ cp linux-x86/config-qemu-x86 linux-x86/.config
 ```
 
-- You can use your own configuration file, but make sure that the following configurations are disabled:
+- You can use your own configuration file, but **MAKE SURE** that the following configurations are disabled:
     - `CONFIG_SWAP`
     - `CONFIG_TRANSPARENT_HUGEPAGE`
     - `CONFIG_MIGRATION`
