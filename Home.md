@@ -1,6 +1,8 @@
 Welcome to the popcorn-rack wiki!
 
-The goal of this project is to support multiple nodes as a rack-scale system. Have fun!
+The goal of this project is to expand the execution boundary of process beyond a single machine by allowing threads to run on distributed nodes. Have fun!
 
-* [[How to setup VMs for testing|Setup VM]]
-* [[How to compile applications|Setup Compiler]]
+* [[Setup VMs for testing|Setup VM]]
+* [[Compile applications|Setup Compiler]]
+
+* [[Run on various messaging layer modules|Messaging Layers]]
