@@ -5,4 +5,4 @@ The goal of this project is to expand the execution boundary of process beyond a
 * [[Setup VMs for testing|Setup VM]]
 * [[Compile applications|Setup Compiler]]
 
-* [[Run on various messaging layer modules|Messaging Layers]]
+* [[Run on Cavium ThunderX]]
