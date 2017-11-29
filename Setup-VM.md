@@ -51,7 +51,7 @@ $ tar -xzf popcorn-kernel.tar.gz
 
 - You can also directly clone from the source from github:
 ```
-$ git clone https://github.com/ssrg-vt/popcorn-rack.git
+$ git clone https://github.com/ssrg-vt/popcorn-kernel.git
 ```
 
 Set up the host network interface
@@ -252,7 +252,7 @@ It is same to the ARM's case; crossbuild PPC kernel on x86 and run qemu with a s
 
 ```
 $ sudo apt-get install qemu-system-ppc
-$ git clone git@github.com:ssrg-vt/popcorn-rack.git linux-ppc
+$ git clone git@github.com:ssrg-vt/popcorn-kernel.git linux-ppc
 $ cp linux-ppc/.config-qemu-ppc64le linux-ppc/.config
 $ ARCH="powerpc" make -C linux-ppc -j 8
 ```
