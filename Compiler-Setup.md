@@ -9,7 +9,7 @@ Install the Compiler
 
 - Firstly, we'll install several prerequisites:
 ```
-$ sudo apt-get install build-essential flex bison subversion cmake
+$ sudo apt-get install build-essential flex bison subversion cmake zip
 ```
 
 - Should have gcc installed for *both* x86-64 and ARM64. If you have followed from installing VM, the compiler suites will be already installed on the host. Otherwise, refer to Internet documetns for installing the crossbuild suite.
