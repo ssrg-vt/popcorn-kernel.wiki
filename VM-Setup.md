@@ -132,6 +132,7 @@ $ cp linux-x86/.config-qemu-x86 linux-x86/.config
     - `CONFIG_MIGRATION`
     - `CONFIG_COMPACTION`
     - `CONFIG_KSM`
+    - `CONFIG_MEM_SOFT_DIRTY`
     - Page should be 4 KB.
         - ARM should select `ARM64_4K_PAGES`  
         - PPC should use `CONFIG_PPC_4K_PAGES`.
