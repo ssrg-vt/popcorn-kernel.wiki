@@ -86,15 +86,18 @@ iface br0 inet static
 ```
 
 - Allow IP forwarding at the host
-$ sudo vi /etc/sysctl.conf
-- Reload the NIC configuration.
 ```
-$ sudo /etc/init.d/networking restart
+$ sudo vi /etc/sysctl.conf
 ...
 net.ipv4.ip_forward = 1
 ...
 
 $ sysctl -p /etc/sysctl.conf 
+```
+
+- Reload the NIC configuration.
+```
+$ sudo /etc/init.d/networking restart
 ```
 
 - NIC configuration should be like:
