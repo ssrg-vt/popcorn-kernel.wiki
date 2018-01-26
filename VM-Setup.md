@@ -23,6 +23,9 @@ This guide describes how to set up a testing environment for Popcorn Linux using
 
 Prepare for the setup
 ---------------------
+- The machine should have;
+    - At least 20 GB of storage
+    - 8 GB of RAM (qemu scripts below initiate VMs with 4 GB each. You can change `-m` option in the scripts to use different size of memory)
 
 - Let's start with updating apt repository and install some utilities:
 ```
