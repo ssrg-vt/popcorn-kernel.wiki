@@ -142,6 +142,7 @@ $ cp linux-x86/.config-qemu-x86 linux-x86/.config
 - You can use your own configuration file, but **MAKE SURE** that the following configurations are disabled:
     - `CONFIG_SWAP`
     - `CONFIG_TRANSPARENT_HUGEPAGE`
+    - `CONFIG_CMA`
     - `CONFIG_MIGRATION`
     - `CONFIG_COMPACTION`
     - `CONFIG_KSM`
