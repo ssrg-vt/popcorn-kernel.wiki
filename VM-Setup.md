@@ -136,7 +136,7 @@ $ sudo apt-get install qemu-system-x86
 - Create a working directory for x86 kernel and set to use the pre-made kernel configuration:
 ```
 $ git clone popcorn-kernel.git linux-x86
-$ cp linux-x86/.config-qemu-x86 linux-x86/.config
+$ cp linux-x86/kernel/popcorn/configs/config-x86_64-qemu linux-x86/.config
 ```
 
 - You can use your own configuration file, but **MAKE SURE** that the following configurations are disabled:
@@ -219,7 +219,7 @@ $ sudo apt-get install crossbuild-essential-arm64
 - OK, let's prepare for the kernel source and config for ARM:
 ```
 $ git clone popcorn-kernel.git linux-arm
-$ cp linux-arm/.config-qemu-arm linux-arm/.config
+$ cp linux-arm/kernel/popcorn/configs/config-arm64-qemu linux-arm/.config
 ```
 
 - Crossbuild the kernel with `ARCH="arm64"`. If it fails to locate the compiler, edit `CROSS_CROSS_COMPILE` entry in `.config` (currently it is set to `aarch64-linux-gnu-`)
@@ -269,7 +269,7 @@ It is same to the ARM's case; crossbuild PPC kernel on x86 and run qemu with a s
 ```
 $ sudo apt-get install qemu-system-ppc
 $ git clone git@github.com:ssrg-vt/popcorn-kernel.git linux-ppc
-$ cp linux-ppc/.config-qemu-ppc64le linux-ppc/.config
+$ cp linux-ppc/kernel/popcorn/configs/config-ppc64le-qemu linux-ppc/.config
 $ ARCH="powerpc" make -C linux-ppc -j 8
 ```
 
