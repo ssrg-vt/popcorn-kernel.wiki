@@ -30,7 +30,7 @@ Prepare for the setup
 - Let's start with updating apt repository and install some utilities:
 ```
 $ sudo apt-get update
-$ sudo apt-get install build-essential libssl-dev libncurses5w-dev git curl
+$ sudo apt-get install build-essential libssl-dev libncursesw5-dev git curl bc
 ```
 
 - Download following files and place them in the same directory on the host.
