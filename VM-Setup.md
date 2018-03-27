@@ -37,7 +37,7 @@ $ sudo apt-get install build-essential libssl-dev libncursesw5-dev git curl bc
 
 | Item              | Filename                  | URL                                                           |
 | ----------------- | ------------------------- | ------------------------------------------------------------- |
-| Kernel source     | popcorn-kernel.tar.gz     | https://github.com/ssrg-vt/popcorn-kernel/archive/release-20180327.tar.gz |
+| Kernel source     | popcorn-kernel-release-xxx.tar.gz     | https://github.com/ssrg-vt/popcorn-kernel/archive/release-20180327.tar.gz |
 | x86 VM image      | x86.img                   | https://drive.google.com/open?id=0B7RfKPGm2YZsaURxTVh5ZTMyTk0 |
 | arm VM image      | arm.img                   | https://drive.google.com/open?id=0B7RfKPGm2YZsaF9rdkZTLVAxX3M |
 
