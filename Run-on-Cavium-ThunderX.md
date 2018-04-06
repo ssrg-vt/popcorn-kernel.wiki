@@ -80,7 +80,7 @@ lo        Link encap:Local Loopback
 
 ### Using the native InfiniBand message layer
 
-- IB message layer module should be rebuilt with the OFED device drivers. However, from my best knowledge, there is no obvious way to compile an external module (`msg_ib.ko`) atop external modules (MLNX_OFED) that use custom/overridden kernel headers. So, the last resort is to convert the msg_layer module to an OFED submodule.
+- IB message layer module should be rebuilt with the OFED device drivers. However, from my best knowledge, there is no obvious way to compile an external module (`msg_rdma.ko`) atop external modules (MLNX_OFED) that use custom/overridden kernel headers. So, the last resort is to convert the msg_layer module to an OFED submodule.
 
 - Get the kernel source from the OFED source.
 ```
@@ -100,23 +100,22 @@ $ cp -pr /path/to/popcorn/kernel/msg_layer net/
 - This is a proper moment to check the module has a proper IP list in `msg_layer/config.h`. The IP should be that of `ib*` IPoIB interfaces, *not* the ones of `eth*` device. In the above example, use 10.4.6.32 not 10.4.4.32.
 
 
-- To adapt to an API change in OFED, modify `__map_rdma_mr()` in `msg_layer/msg_ib.c` (around line 576)
+- To adapt to an API change in OFED, modify `__setup_rdma_buffer()` in `msg_layer/rdma.c` (around line 771)
 ```
-$ vi net/msg_layer/msg_ib.c
+$ vi net/msg_layer/rdma.c
 
-/__map_rdma_mr
+/__setup_rdma_buffer
 
-  ...
-  int ret;
+   int ret;
 + unsigned int sg_index = 0;
-  struct ib_send_wr *bad_wr; 
+  DECLARE_COMPLETION_ONSTACK(done);
   ...
 
   ...
     ib_update_fast_reg_key(reg_mr, cb->key);
--   ret = ib_map_mr_sg(reg_mr, &sg, 1, PAGE_SIZE);
-+   ret = ib_map_mr_sg(reg_mr, &sg, 1, &sg_index, PAGE_SIZE);
-    // sync: use ib_dma_sync_single_for_cpu/dev dev:accessed by IB
+-   ret = ib_map_mr_sg(mr, &sg, 1, PAGE_SIZE);
++   ret = ib_map_mr_sg(mr, &sg, 1, &sg_index, PAGE_SIZE);
+    if (ret != 1) {
   ...
 ```
 
@@ -142,7 +141,7 @@ $ make -j 96 && sudo make install
 
 - Try to load the message module.
 ```
-$ sudo insmod net/msg_layer/msg_ib.ko
+$ sudo insmod net/msg_layer/msg_rdma.ko
 ```
 
 
