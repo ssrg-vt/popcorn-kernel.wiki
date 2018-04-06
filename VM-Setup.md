@@ -33,11 +33,11 @@ $ sudo apt-get update
 $ sudo apt-get install build-essential libssl-dev libncursesw5-dev git curl bc
 ```
 
-- Download following files and place them in the same directory on the host.
+- Download following files and place them in the same directory on the host. Rename the kernel source file accordingly after downloading.
 
 | Item              | Filename                  | URL                                                           |
 | ----------------- | ------------------------- | ------------------------------------------------------------- |
-| Kernel source     | popcorn-kernel-release-latest.tar.gz     | https://github.com/ssrg-vt/popcorn-kernel/archive/release-20180406.zip |
+| Kernel source     | popcorn-kernel.tar.gz     | https://github.com/ssrg-vt/popcorn-kernel/archive/release-20180406.zip |
 | x86 VM image      | x86.img                   | https://drive.google.com/open?id=0B7RfKPGm2YZsaURxTVh5ZTMyTk0 |
 | arm VM image      | arm.img                   | https://drive.google.com/open?id=0B7RfKPGm2YZsaF9rdkZTLVAxX3M |
 
