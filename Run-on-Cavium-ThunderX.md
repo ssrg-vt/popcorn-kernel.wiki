@@ -15,7 +15,7 @@ The stock 4.4 kernel device drivers for Mellanox Connect-X3 InfiniBand(IB) cards
 
 - Install prerequisite packages
 ```
-$ sudo apt-get instal quilt dkms make gcc coreutils pciutils grep perl procps lsof python-libxml2 libssl1.0-dev
+$ sudo apt-get install quilt dkms make gcc coreutils pciutils grep perl procps lsof python-libxml2 libssl-dev
 ```
 
 - Download and untar the OFED source
