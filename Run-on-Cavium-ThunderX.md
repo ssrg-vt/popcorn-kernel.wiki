@@ -76,6 +76,13 @@ lo        Link encap:Local Loopback
 
 - Congraturation!! At this point, you can use the InfiniBand card using the `msg_socket.ko` with IPoIB (IP over InfiniBand).
 
+- Try to rebuild the driver after deleting DEBS directory if the kernel fails to load modules with complains like following. Also, "Unknown symbol" with err -22 can be resolved by doing so as well.
+
+```
+[   91.696060] mlx_compat: version magic '4.4.55-popcorn+ SMP mod_unload modversions aarch64' should be '4.4.55-popcorn+ SMP mod_unload aarch64'
+[   91.729824] mlx_compat: version magic '4.4.55-popcorn+ SMP mod_unload modversions aarch64' should be '4.4.55-popcorn+ SMP mod_unload aarch64'
+[   91.768016] mlx_compat: version magic '4.4.55-popcorn+ SMP mod_unload modversions aarch64' should be '4.4.55-popcorn+ SMP mod_unload aarch64'
+```
 
 
 ### Using the native InfiniBand message layer
@@ -124,7 +131,7 @@ $ vi net/msg_layer/rdma.c
 ```
 $ vi Makefile
 ...
-obj-$(CONFIG_POPCORN_KMSG_IB) += net/msg_layer/
+obj-$(CONFIG_POPCORN_KMSG_RDMA) += net/msg_layer/
 ```
 
 
