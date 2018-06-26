@@ -40,11 +40,11 @@ common  INSTALL  install_compiler.py  ISSUES  lib  patches  README  tool  util
 ```
 $ sudo mkdir -p /usr/local/popcorn
 $ sudo chown <MYID> /usr/local/popcorn
-$ ./install_compiler.py --threads 8
+$ ./install_compiler.py --install-all --threads 8
 ```
 - Or install into a directory of your choosing (denoted as `<POPCORN PATH>`)
 ```
-$ ./install_compiler.py --install-path <POPCORN PATH> --threads 8
+$ ./install_compiler.py --install-path <POPCORN PATH> --install-all --threads 8
 ```
 
 - The compiler, including supporting libraries and tools, is now installed at `<POPCORN PATH>`. You can use the the provided Makefile in "popcorn-compiler/util/Makefile.pyalign.template" to build applications. The makefile template expects that the entire application's source is contained in a single directory.
