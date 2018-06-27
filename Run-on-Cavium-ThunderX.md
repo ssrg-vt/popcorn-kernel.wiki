@@ -27,7 +27,7 @@ $ cd MLNX_OFED_SRC-debian-4.2-1.2.0.0
 
 - Let's build and install it. It will take around 10 minutes
 ```
-$ sudo ./install.pl --kernel-only --without-dkms
+$ sudo ./install.pl --kernel-only --without-dkms --without-iser-modules --without-isert-modules --without-srp-modules --without-knem-modules
 ```
 
 - Load the newly built OFED device drivers
