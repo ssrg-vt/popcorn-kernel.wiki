@@ -23,8 +23,8 @@ $ sudo apt-get install x86_64-linux-gnu-g++
 
 | Item               | Filename                | URL                                      |
 | ------------------ | ----------------------- | ---------------------------------------- |
-| Compiler toolchain | popcorn-compiler.tar.gz | https://drive.google.com/open?id=0B7RfKPGm2YZsVl9JdmxHS185UHc |
-| Example - NPB      | npb-popcorn.tar.gz      | https://drive.google.com/open?id=0B7RfKPGm2YZscU9UZUVGZGlzTDQ |
+| Compiler toolchain | popcorn-compiler-20180718.zip | https://drive.google.com/open?id=1mgO684vkVHEwCbOB1WOEdNe3ALJFOLPS |
+| Example - NPB      | NPB3.3-SER-C-FLAT.zip   | https://drive.google.com/open?id=1oyFep7igjRaJvl3nx7BRREphcF8Y1dvD |
 
 
 - Untar the compiler repository and look at the contents
