@@ -39,5 +39,5 @@ SYSCALL_DEFINE2(popcorn_migrate, int, nid, void __user *, uregs)
                     }
 ```
 ### On remote (slave) side:
-The process server registered a popcorn message handler with `REGISTER_KMSG_HANDLER(PCN_KMSG_TYPE_TASK_MIGRATE, clone_request)`. It 
+The process server registered a popcorn message handler with `REGISTER_KMSG_HANDLER(PCN_KMSG_TYPE_TASK_MIGRATE, clone_request)`. So when `PCN_KMSG_TYPE_TASK_MIGRATE` message comes to the remote node, the remote will call `handle_clone_request` which initiates `clone_remote_thread`. This function then creates a `remote_work_main` thread, which actually installs all the process related information (e.g., `mm`) to the remote process.
 
