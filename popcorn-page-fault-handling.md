@@ -5,7 +5,18 @@ For every function call and conditional/loop statements, the number of asterisks
 Line numbers may not exactly match current file in merge branch, but it should be close
 
 * [__do_page_fault](https://github.com/ssrg-vt/popcorn-kernel/blob/merge/arch/x86/mm/fault.c#1216)
-* `*` if (distributed_remote_process(tsk) && (!vma || vma->vm_start > address) && (vma_server_fetch_vma(tsk, address) == 0)
+* `*` if (distributed_remote_process(tsk) && (!vma || vma->vm_start > address) && ([vma_server_fetch_vma](https://github.com/ssrg-vt/popcorn-kernel/blob/merge/kernel/popcorn/vma_server.c#778)(tsk, address) == 0)
+* `***` // the remainder of lines at this heading level describe what occurs in vma_server_fetch_vma 
+* `***` struct remote_context *rc = get_task_remote(tsk);
+* `***` vi = __lookup_pending_vma_request(rc, addr);
+* `***` if !vi
+* `****` vi = __alloc_vma_info_request(tsk, addr, &req);
+* `*****` // allocates and populates  vma_info_request_t *req
+* `****` v = __lookup_pending_vma_request(rc, addr);
+* `*****` // search for request in remote_context->vmas list and return any match
+* `***` if (req)
+* `****` // send PCN_KMSG_TYPE_VMA_INFO_REQUEST
+* `****` wait_for_completion(&vi->complete);
 * `**` vma = find_vma(mm, address)
 * `*` fault = [handle_mm_fault](https://github.com/ssrg-vt/popcorn-kernel/blob/merge/mm/memory.c#4298)(vma, address, flags) 
 * `**` if is_vm_hugetlb_page(vma)
@@ -126,6 +137,14 @@ On reception of PCN_KMSG_TYPE_REMOTE_PAGE_REQUEST,
 * `**` // packs up res message
 * `**` pcn_kmsg_post(res_type, from_nid, res, res_size); // sends response
 
+When handling a VMA info request
+* `*` [process_vma_info_request](https://github.com/ssrg-vt/popcorn-kernel/blob/merge/kernel/popcorn/page_server.c#614)(req)
+* `**` // allocate and start setting up vma_info_response_t *res
+* `**` mm = get_task_mm(current)
+* `**` vma = find_vma(mm, addr)
+* `**` // continue to fill out res
+* `**` // send PCN_KMSG_TYPE_VMA_INFO_RESPONSE
+
 
 Copy the text below into emacs and view via org-mode. For best results either make a symlink at `home/user/popcorn/linux-x86/` pointing to the root directory of the popcorn merge branch, or change all occurances of `home/user/popcorn/linux-x86/` to the root dir of a local copy of the popcorn merge branch.  If setup properly, emacs will treat those statments as hyperlinks and open that file/line number in another buffer when clicked.
 
@@ -134,6 +153,18 @@ popcorn page fault handling local/remote
 
 [[file:/home/user/popcorn/linux-x86/arch/x86/mm/fault.c::1216][__do_page_fault]]
 * if (distributed_remote_process(tsk) && (!vma || vma->vm_start > address) && (vma_server_fetch_vma(tsk, address) == 0)
+*** // the remainder of lines at this heading level describe what occurs in vma_server_fetch_vma 
+*** struct remote_context *rc = get_task_remote(tsk);
+*** vi = __lookup_pending_vma_request(rc, addr);
+*** if !vi
+**** vi = __alloc_vma_info_request(tsk, addr, &req);
+***** // allocates and populates  vma_info_request_t *req
+**** v = __lookup_pending_vma_request(rc, addr);
+***** // search for request in remote_context->vmas list and return any match
+*** if (req)
+**** // send PCN_KMSG_TYPE_VMA_INFO_REQUEST
+**** wait_for_completion(&vi->complete);
+
 ** vma = find_vma(mm, address)
 * fault = [[file:/home/user/popcorn/linux-x86/mm/memory.c::4298][handle_mm_fault]](vma, address, flags) 
 ** if is_vm_hugetlb_page(vma)
@@ -253,5 +284,13 @@ On reception of PCN_KMSG_TYPE_REMOTE_PAGE_REQUEST,
 **** return grant ? VM_FAULT_CONTINUE : 0;
 ** // packs up res message
 ** pcn_kmsg_post(res_type, from_nid, res, res_size); // sends response
+
+When handling a VMA info request
+* [[file:/home/user/popcorn/linux-x86/kernel/popcorn/vma_server.c::614][process_vma_info_request]](req)
+** // allocate and start setting up vma_info_response_t *res
+** mm = get_task_mm(current)
+** vma = find_vma(mm, addr)
+** // continue to fill out res
+** // send PCN_KMSG_TYPE_VMA_INFO_RESPONSE
 
 ```
