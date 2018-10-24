@@ -146,7 +146,7 @@ When handling a VMA info request
 * `**` // send PCN_KMSG_TYPE_VMA_INFO_RESPONSE
 
 
-Copy the text below into emacs and view via org-mode. For best results either make a symlink at `home/user/popcorn/linux-x86/` pointing to the root directory of the popcorn merge branch, or change all occurances of `home/user/popcorn/linux-x86/` to the root dir of a local copy of the popcorn merge branch.  If setup properly, emacs will treat those statments as hyperlinks and open that file/line number in another buffer when clicked.
+Copy the text below into emacs and view via org-mode. For best results either make a symlink at `/home/user/popcorn/linux-x86/` pointing to the root directory of the popcorn merge branch, or change all occurances of `/home/user/popcorn/linux-x86/` to the root dir of a local copy of the popcorn merge branch.  If setup properly, emacs will treat those statments as hyperlinks and open that file/line number in another buffer when clicked.
 
 ```
 popcorn page fault handling local/remote
