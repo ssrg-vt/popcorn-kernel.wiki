@@ -26,3 +26,10 @@ __handle_localfault_at_remote()
      pcn_kmsg_post(PCN_KMSG_TYPE_REMOTE_PAGE_REQUEST, from_nid, req, sizeof(*req))
   wait_at_station(ws)
   copy_to_user_page(vma, page, addr, paddr, rp->page, PAGE_SIZE)
+
+__hade_localfault_at_origin->
+page_server_get_userpage->
+__handle_remotefault_at_origin->
+__claim_local_page->__revoke_page_ownership->
+__claim_remote_page->__revoke_page_ownership->
+process_page_invalidate_request -> _do_invaidate_page -> __start_invalidation
