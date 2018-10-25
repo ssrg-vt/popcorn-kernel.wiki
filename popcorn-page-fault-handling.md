@@ -1,9 +1,12 @@
+# Summary of how page faults are handled on processes after being migrated to a remote node
+
+# Simplified control-flow description
 This information is best viewed in emacs org/outline mode so you can collapse and show subtrees, to do so copy the contents of the raw code block at the bottom of this page into an emacs buffer and save the file with an extension of `.org`.
 
 For every function call and conditional/loop statements, the number of asterisks is increased by one. An asterisk is removed for each returned function and at the end of a conditional block. I have noted file and page number of each interesting function call so it can be easily referenced.
 
 Line numbers may not exactly match current file in merge branch, but it should be close
-
+## Control flow of page fault handling on a remote node to which process has been recently migrated
 * [__do_page_fault](https://github.com/ssrg-vt/popcorn-kernel/blob/merge/arch/x86/mm/fault.c#1216)
 * `*` if (distributed_remote_process(tsk) && (!vma || vma->vm_start > address) && ([vma_server_fetch_vma](https://github.com/ssrg-vt/popcorn-kernel/blob/merge/kernel/popcorn/vma_server.c#778)(tsk, address) == 0)
 * `***` // the remainder of lines at this heading level describe what occurs in vma_server_fetch_vma 
@@ -87,9 +90,8 @@ Line numbers may not exactly match current file in merge branch, but it should b
 * `*****` // .. what follows is the code that handles normal/local page faults
 * `**` return ret
 
-
+## Process' origin node's handling of a remote page request
 On reception of PCN_KMSG_TYPE_REMOTE_PAGE_REQUEST,
-
 * `*` [process_remote_page_request](https://github.com/ssrg-vt/popcorn-kernel/blob/merge/kernel/popcorn/page_server.c#1433)(work)
 * `**` // unpacks response into 	remote_page_response_t *res;
 * `**` tsk = __get_task_struct(req->remote_pid);
@@ -137,6 +139,7 @@ On reception of PCN_KMSG_TYPE_REMOTE_PAGE_REQUEST,
 * `**` // packs up res message
 * `**` pcn_kmsg_post(res_type, from_nid, res, res_size); // sends response
 
+## Process' origin node's handling of a VMA info request
 When handling a VMA info request
 * `*` [process_vma_info_request](https://github.com/ssrg-vt/popcorn-kernel/blob/merge/kernel/popcorn/page_server.c#614)(req)
 * `**` // allocate and start setting up vma_info_response_t *res
@@ -145,7 +148,7 @@ When handling a VMA info request
 * `**` // continue to fill out res
 * `**` // send PCN_KMSG_TYPE_VMA_INFO_RESPONSE
 
-
+# Emacs org-mode friendly version of control flow outline
 Copy the text below into emacs and view via org-mode. For best results either make a symlink at `/home/user/popcorn/linux-x86/` pointing to the root directory of the popcorn merge branch, or change all occurances of `/home/user/popcorn/linux-x86/` to the root dir of a local copy of the popcorn merge branch.  If setup properly, emacs will treat those statments as hyperlinks and open that file/line number in another buffer when clicked.
 
 ```
