@@ -9,8 +9,14 @@ The overall set of events that occur are
 4. When `node B` receives a `VMA_INFO_REQUEST` it looks up this information, packages it up, and responds to `node A `with a `VMA_INFO_RESPONSE`
 5. After `node A`'s begin executing its hardware-agnostic fault handling code, it will reach popcorn-specific code that again tests if process is a `distributed_remote_process`
 6. If this is the case, it will call into a popcorn-specific page-fault handler (`page_server_handle_pte_fault`)
-7. It then determines how it should handle the localfault -- at origin, remote, or return `VM_FAULT_CONTINUE` which indicates it will use the normal kernel mechanisms to handle the page fault
+7. It then determines how it should handle the localfault -- at origin, remote, or return `VM_FAULT_CONTINUE` which causes it to use the kernel's normal page fault handling mechanisms
+    * if thread at origin (`!current->at_remote`) then executes `__handle_localfault_at_origin`
+    * if thread at remote & 
 8. 
+
+## __handle_localfault_at_remote
+
+## __handle_localfault_at_origin
 
 # Simplified control-flow description
 This information is best viewed in emacs org/outline mode so you can collapse and show subtrees, to do so copy the contents of the raw code block at the bottom of this page into an emacs buffer and save the file with an extension of `.org`.
