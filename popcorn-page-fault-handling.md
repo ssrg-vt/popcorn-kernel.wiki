@@ -1,4 +1,16 @@
 # Summary of how page faults are handled on processes after being migrated to a remote node
+If the kernel needs to resolve a page fault of a migrated process, it must retrieve the page contents from the node that currently *owns* that particular page. I will *not* be describing page ownership here, but instead be focusing on how a page's contents are retrieved from a remote node.
+
+The overall set of events that occur are
+1. Page fault handler is invoked on `node A`
+2. Popcorn's hooks in hardware-specific page fault handler test whether the current process is remote via`distributed_remote_process(tsk)` 
+    * (`distributed_remote_process()` is a popcorn-specific function)
+3. If it is a `distributed_remote_process` and its `vma` is `NULL` or `vma->vm_start > address`, it will synchronously attempt to fetch the `vma` via a `VMA_INFO_REQUEST` to `node B` (the `vma`'s owner)
+4. When `node B` receives a `VMA_INFO_REQUEST` it looks up this information, packages it up, and responds to `node A `with a `VMA_INFO_RESPONSE`
+5. After `node A`'s begin executing its hardware-agnostic fault handling code, it will reach popcorn-specific code that again tests if process is a `distributed_remote_process`
+6. If this is the case, it will call into a popcorn-specific page-fault handler (`page_server_handle_pte_fault`)
+7. It then determines how it should handle the localfault -- at origin, remote, or return `VM_FAULT_CONTINUE` which indicates it will use the normal kernel mechanisms to handle the page fault
+8. 
 
 # Simplified control-flow description
 This information is best viewed in emacs org/outline mode so you can collapse and show subtrees, to do so copy the contents of the raw code block at the bottom of this page into an emacs buffer and save the file with an extension of `.org`.
