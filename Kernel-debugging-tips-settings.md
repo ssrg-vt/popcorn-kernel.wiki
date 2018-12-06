@@ -22,5 +22,11 @@ CONFIG_LOCKDEP=y
 CONFIG_DEBUG_LOCKDEP=y                                                                                                                                                                
 CONFIG_DEBUG_ATOMIC_SLEEP=y 
 ```
+You will then need to rebuild your kernel **and** the popcorn message layer module. But first you must execute:
+```
+make oldconfig
+```
+
+# task struct debugging
 Linux also provides a python-based gdb plugin that is helpful in retrieving `task struct`s. More information can be found [here](https://www.kernel.org/doc/html/v4.11/dev-tools/gdb-kernel-debugging.html).
 
