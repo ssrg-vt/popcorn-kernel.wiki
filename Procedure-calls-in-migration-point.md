@@ -7,13 +7,13 @@ Okay, let's start at the very beginning: the `migrate` library call. In `popcorn
 
 The popcorn kernel defines the syscall handler for vector 330 with `SYSCALL_DEFINE2(popcorn_migrate, int, nid, void __user *, uregs)`. It checks the node id and involves the process server routine `process_server_do_migration`, and that routine will call the important routine `__do_migration(task, dst_nid, uregs)`.
 
-Let's take a look at the `__do_migration` function. It allocates the `struct remote_context`, and send a message to remote for clone the process execution on the remote node (via `__request_clone_remote()`). Basically, it involves the following two important functions:
+Let's take a look at the `__do_migration` function. It allocates the `struct remote_context`, and sends a message to remote to clone the process execution on the remote node (via `__request_clone_remote()`). Basically, it involves the following two important functions:
 
-1) The `__request_clone_remote()` function actually sends a message to remote nodes. Specifically, it defines a `clone_request_t *req` request, assigns the process's memory information (e.g., code, data memory addresses) to this request, and send the request with `pcn_kmsg_post(PCN_KMSG_TYPE_TASK_MIGRATE, dst_nid, req, sizeof(*req))`. (_We will have another wiki page to describe the popcorn message layer._)
+1) The `__request_clone_remote()` function actually sends a message to remote nodes. Specifically, it defines a `clone_request_t *req` request, assigns the process's memory information (e.g., code, data memory addresses) to this request, and sends the request with `pcn_kmsg_post(PCN_KMSG_TYPE_TASK_MIGRATE, dst_nid, req, sizeof(*req))`. (_We will have another wiki page to describe the popcorn message layer._)
 
 2) '__process_remote_works()': This is a big while loop waiting for a `completion` to complete. For example, a back migration with message type PCN_KMSG_TYPE_TASK_MIGRATE_BACK will be captured by the origin message handler `handle_back_migration()` defined by `DEFINE_KMSG_RW_HANDLER(back_migration, ...)`. The handler calls `request_remote_work(pid, req)` to complete the waiting completion.
 
-In short, **the origin node has the call graph** as follow:
+In short, **the origin node has the call graph** as follows:
 
 ```
 /* kernel/sched/core.c */
