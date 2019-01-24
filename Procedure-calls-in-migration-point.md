@@ -11,7 +11,7 @@ Let's take a look at the `__do_migration` function. It allocates the `struct rem
 
 1) The `__request_clone_remote()` function actually sends a message to remote nodes. Specifically, it defines a `clone_request_t *req` request, assigns the process's memory information (e.g., code, data memory addresses) to this request, and sends the request with `pcn_kmsg_post(PCN_KMSG_TYPE_TASK_MIGRATE, dst_nid, req, sizeof(*req))`. (_We will have another wiki page to describe the popcorn message layer._)
 
-2) '__process_remote_works()': This is a big while loop waiting for a `completion` to complete. For example, a back migration with message type PCN_KMSG_TYPE_TASK_MIGRATE_BACK will be captured by the origin message handler `handle_back_migration()` defined by `DEFINE_KMSG_RW_HANDLER(back_migration, ...)`. The handler calls `request_remote_work(pid, req)` to complete the waiting completion.
+2) `__process_remote_works()`: This is a big while loop waiting for a `completion` to complete. For example, a back migration with message type PCN_KMSG_TYPE_TASK_MIGRATE_BACK will be captured by the origin message handler `handle_back_migration()` defined by `DEFINE_KMSG_RW_HANDLER(back_migration, ...)`. The handler calls `request_remote_work(pid, req)` to complete the waiting completion.
 
 In short, **the origin node has the call graph** as follows:
 
