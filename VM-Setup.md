@@ -186,7 +186,7 @@ eth0      Link encap:Ethernet  HWaddr 00:da:bc:de:00:13
 
 - If the network interface is not shown, check `/etc/udev/rules.d/70-persistent-net.rules` so that ATTR{address} field matches to the MAC address given as the qemu option (`macaddr=00:da:bc:de:00:13` in above). Also, you can edit `/etc/network/interface` to change the IP address.
 
-- You should be able to ssh to the VM from the host:
+- You should be able to ssh to the VM from the host (the default password for popcorn/root is "popcorn"):
 ```
 $ ssh popcorn@10.4.4.100
         ...
