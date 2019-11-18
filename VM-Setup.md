@@ -213,7 +213,7 @@ $ sudo apt-get install -f
 ```
 
 <details>
-<summary>Depreciated Instructions (for now, [let us know](https://github.com/ssrg-vt/popcorn-kernel/issues) if emdebian comes back online)</summary>
+<summary>Depreciated Instructions (for now,let us know if emdebian comes back online)</summary>
 
 - Installing on Debian is not that simple as Debian removed the suites from its repository. Firstly, create `/etc/apt/sources.list.d/crosstools.list` with the following repository info:
 ```
