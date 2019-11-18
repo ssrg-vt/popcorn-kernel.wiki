@@ -202,6 +202,19 @@ The overall procedure for ARM is very similar to that on x86. The only differenc
 
 - On Ubuntu (x86-64), you can simply install the `gcc-aarch64-linux-gnu` package to get the toolchain. Congratulation!
 
+- *Note: at the time of this note, emdebian.org is down.* Thanks to cifranix for pointing this out.
+
+- Installing on Debian currently requires downloading archived packages from [here](https://packages.debian.org/sid/all/crossbuild-essential-arm64/download)
+
+- You can then install the .deb file. At the time of this writing the filename was `crossbuild-essential-arm64_12.8_all.deb`
+```
+$ sudo dpkg -i crossbuild-essential-arm64_12.8_all.deb
+$ sudo apt-get install -f 
+```
+
+<details>
+<summary>Depreciated Instructions (for now, [let us know](https://github.com/ssrg-vt/popcorn-kernel/issues) if emdebian comes back online)</summary>
+
 - Installing on Debian is not that simple as Debian removed the suites from its repository. Firstly, create `/etc/apt/sources.list.d/crosstools.list` with the following repository info:
 ```
 $ sudo echo "deb http://emdebian.org/tools/debian/ jessie main" > /etc/apt/sources.list.d/crosstools.list
@@ -215,6 +228,7 @@ $ sudo apt-get update
 $ sudo apt-get install crossbuild-essential-arm64
 ```
 
+</details>
 
 - OK, let's prepare for the kernel source and config for ARM:
 ```
