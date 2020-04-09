@@ -62,6 +62,7 @@ Set up the host network interface
 
 To provide network interfaces to the host and VMs at the same time, we make the host's NIC as a bridged interface and tap VMs' NICs to the bridged interface. We assume the host uses 10.4.4.10, x86 VM 10.4.4.100, and ARM VM 10.4.4.101 in 10.4.4.0/24 subnet. Change `address`, `netmask`, `gateway` and `dns-nameservers` fields accordingly if you want to use other IP addresses/subnet.
 
+(Note if you are running VMs on a laptop with wireless NIC, the bridge may not work well. You may want to set up the [VM network using tap](https://github.com/ssrg-vt/popcorn-kernel/wiki/VM-network-using-tap).)
 
 - Install bridge-related utilities:
 ```
