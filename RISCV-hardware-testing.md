@@ -5,8 +5,13 @@ Hardware required
 
 Download the patch files and support files
 ------------------------------------------
-- Download the folder that contains the supporting files for booting riscv QEMU. The "riscv_support_dir".
-Link --> <https://drive.google.com/drive/folders/19iFOXlO4LxH4IBAIlDx9iAGy46jJb8E6?usp=sharing>
+
+- Download the following files. 
+
+| Item              | Filename                  | URL                                                           |
+| ----------------- | ------------------------- | ------------------------------------------------------------- |
+| Prebuilt sifive disk image     | demo-coreip-cli-freedom-u540-20200607233715.rootfs.wic.gz     | https://drive.google.com/file/d/1Sl6jGANckoA0CppHtRA_LuTr34TGIi8p |
+| Popcorn Kernel patch      | popcorn-kernel.diff                   | https://drive.google.com/file/d/1eIBaIqbhBD1GnGcPR0uS6omkYl7Bk0zg |
 
 Setting up the x86 Machine
 --------------------------
@@ -50,13 +55,13 @@ Make the following changes to your /etc/default/grub for safety , incase the ker
 Setting up the Sifive board
 ---------------------------
 
-- Easy Way
-If you do no want to do the 3 hour long build , then use the *.rootfs.wic.gz file present in the riscv_support_dir. In this case just navigate to the riscv_support_drectory  and execute only this command.
+- **Easy Way**
+If you do no want to do the 3 hour long build , then use the *.rootfs.wic.gz file downloaded.
 ```
 $ zcat demo-coreip-cli-freedom-u540-*.rootfs.wic.gz | sudo dd of=/dev/sdd 
     bs=512K iflag=fullblock oflag=direct conv=fsync status=progress
 ```
-- Complex Way
+- **Complex Way**
 The following steps is for bbuilding the rootfs image yourself.This build takes around 75GB and 2-3 hours of compilation ,  dependin on your system power.
 - Yocto is used for building the kernel and ram-disk Image.
 - The yocto build structure will look like below
@@ -116,16 +121,16 @@ user@x86 # modprobe msg_socket
 
 Compiling applications for x86<-> riscv
 --------------------------------------
+_**Warning : You must ensure that the applications are present in identical locations in both machines.**_
 - Refer this Wiki on how get the applications compiled for x86<-> riscv
    <https://github.com/ssrg-vt/popcorn-kernel/wiki/RISCV-testing-of-popcorn>
 
 -The steps to follow in that Wiki :
    1) Compiling the RISCV GNU toolchain. Link --> <https://github.com/ssrg-vt/popcorn-kernel/wiki/RISCV-VM-testing-of-popcorn/_edit#compiling-the-riscv-gnu-toolchain>
    2) Compiling the popcorn compiler with riscv support. Link --> <https://github.com/ssrg-vt/popcorn-kernel/wiki/RISCV-VM-testing-of-popcorn/_edit#compiling-the-popcorn-compiler-with-riscv-support>
-
    3) Compiling NPB applications for testing --> <https://github.com/ssrg-vt/popcorn-kernel/wiki/RISCV-VM-testing-of-popcorn/_edit#compiling-npb-applications-for-testing>
 
-Executing the applications on x86 <-> RISCV environment
--------------------------------------------------------
+Executing the applications on x86 <-> RISCV environment(Appication needs to be in identical locations in both  machines)
+------------------------------------------------------------------------------------------------------------------------
 - Refer this Wiki on how to run the applications on x86<->riscv hardwares .
   Link --> <https://github.com/ssrg-vt/popcorn-kernel/wiki/RISCV-VM-testing-of-popcorn/_edit#testing-the-x86---riscv-popcorn-system> 
