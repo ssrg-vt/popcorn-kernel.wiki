@@ -51,7 +51,7 @@ $ git clone --recursive https://github.com/riscv/riscv-gnu-toolchain.git
 $ ./configure --prefix=/opt/riscv --with-target-cflags="-ffunction-sections -fdata-sections"
 $ make linux LINUX_TUPLE="riscv64-linux-gnu"
 ```
-- Additioonal instruction can be found at <https://github.com/riscv/riscv-gnu-toolchain>.
+- Additional instruction can be found at <https://github.com/riscv/riscv-gnu-toolchain>.
 - Add the /opt/riscv/bin into environment PATH
 ```
 $ export PATH=/opt/riscv/bin:$PATH
