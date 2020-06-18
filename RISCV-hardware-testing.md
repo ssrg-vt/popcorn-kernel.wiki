@@ -18,9 +18,11 @@ Setting up the x86 Machine
   $ make oldconfig
 ```
 - Now we have a basic .config file for the laptop.
-- After this open the .config file and disable all the following configurations
-```
+-After this open the .config file and Enable the following switches
 -- CONFIG_ARCH_SUPPORTS_POPCORN
+
+- Disable all the following configurations in .config file
+```
 -- CONFIG_TRANSPARENT_HUGEPAGE
 -- CONFIG_SWAP 
 -- CONFIG_CMA 
