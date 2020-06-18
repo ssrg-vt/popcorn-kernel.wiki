@@ -31,8 +31,26 @@ $ sudo apt-get install build-essential libssl-dev libncursesw5-dev git curl bc
 ```
 Download the patch files and support files
 ------------------------------------------
-- Download the folder that contains the supporting files for booting riscv QEMU.
-Link <https://drive.google.com/drive/folders/19iFOXlO4LxH4IBAIlDx9iAGy46jJb8E6?usp=sharing> 
+- Download following files and place them in the same directory on the host. 
+
+| Item              | Filename                  | URL                                                           |
+| ----------------- | ------------------------- | ------------------------------------------------------------- |
+| Popcorn Compiler Patch     | popcorn-compiler.diff     | https://drive.google.com/file/d/1QsdTbc9iwBlIBuCpPQRnNoE3sC_bNd2j |
+| RISCV kenel config      | riscv64-config                   | https://drive.google.com/file/d/1EKxnq8Jo4oIup9loN7Lf67uo157QmzfQ |
+| Popcorn Kernel patch      | popcorn-kernel.diff                   | https://drive.google.com/file/d/1eIBaIqbhBD1GnGcPR0uS6omkYl7Bk0zg |
+| SBI loader      | fw_jump.elf                   | https://drive.google.com/file/d/1S6mVxHlWdrDMtaqftwcllx2xUcj4NvzB |
+| Riscv disk image      | riscv_diskimg.ext4                   | https://drive.google.com/file/d/1di06EiMiv-xqXiIQbaHGilSDlkx8gy1Y |
+| RISCV QEMU startup script     | start-riscv64                   | https://drive.google.com/file/d/1akpnpCJSucmLQcK_ua-0chKen37cJ-jr |
+| RISCV NPB benchmark     | tests.tbz                   | https://drive.google.com/file/d/1i5UlRrkcWLet2-60i0C9QbEa8ovkzib5 |
+| x86 kernel config     | config-x86_64-qemu                   | https://drive.google.com/file/d/1ebhRofZvVp7wg0MQUH4xluzZlnxWQuNS |
+| x86 VM disk image     | x86.img                   | 	https://drive.google.com/open?id=0B7RfKPGm2YZsaURxTVh5ZTMyTk0 |
+
+- The folder must look like this 
+```
+$ls
+popcorn-compiler.diff  riscv64-config       popcorn-kernel.diff  fw_jump.elf riscv_diskimg.ext4  start-riscv64
+tests.tbz              config-x86_64-qemu   x86.img 
+```
 
 Compile the RISCV QEMU 
 ----------------------
@@ -54,12 +72,12 @@ $ make linux LINUX_TUPLE="riscv64-linux-gnu"
 - Additional instruction can be found at <https://github.com/riscv/riscv-gnu-toolchain>.
 - Add the /opt/riscv/bin into environment PATH
 ```
-$ export PATH=/opt/riscv/bin:$PATH
+      $ export PATH=/opt/riscv/bin:$PATH
 ```
 - Test if /opt/riscv/bin is present in $PATH
 ```
-$echo $PATH 
-/opt/riscv/bin/:/home/userr/bin:/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games:/sbin:/usr/sbin
+      $echo $PATH 
+      /opt/riscv/bin/:/home/userr/bin:/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games:/sbin:/usr/sbin
 ```
 
 Compiling the popcorn compiler with riscv support
@@ -68,37 +86,49 @@ Compiling the popcorn compiler with riscv support
 ```
 $ https://github.com/ssrg-vt/popcorn-compiler.git
 $ cd popcorn-compiler
-$ patch -p1 < ../riscv_support_dir/popocorn-compiler.patch
+$ patch -p1 < popocorn-compiler.diff
 $ ./install_compiler.py --install-path=/path/to/install --install-all
 ```
 Compiling NPB applications for testing
 --------------------------------------
-- The riscv_support_dir contains NPB benchmarking suite. 
-- To compile the applications change the popcorn compiler path to the newly built compiler. 
+- The tests.tbz contains NPB benchmarking suite. 
+- To compile the applications change the popcorn compiler path to the newly built compiler.You must change the compiler path in each individual application. (Currently 5 works. Soon will be updated to all 10 tests) 
 - This will compile the NPBB applications for both the arhitectures. (x86 , RISCV).
 
-Compiling the popcorn RISCV kernel
+Compiling the popcorn x86 kernel
 ----------------------------------
-- We are using the mainlin 5.2.21 kernel. Apply the patch from riscv_support_dir. 
-- Copy the riscv64-config from the support directory
+- We are using the mainlin 5.2.21 kernel. Apply the patch popcorn-kernel.diff. 
+- Copy the riscv64-config file downloaded above into linux source as .config file.  
 
 ```
 $ git clone git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git
 $ git checkout v5.2.21
-$ patch -p1 < ../riscv_support_dir/popcorn-kernel.diff
+$ patch -p1 < popcorn-kernel.diff
+$ cp riscv64-config .config
+$ make -j24
+
+Compiling the popcorn RISCV kernel
+----------------------------------
+- We are using the mainlin 5.2.21 kernel. Apply the patch popcorn-kernel.diff. 
+- Copy the riscv64-config file downloaded above into linux source as .config file.  
+
+```
+$ git clone git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git
+$ git checkout v5.2.21
+$ patch -p1 < popcorn-kernel.diff
 $ cp riscv64-config .config
 $ ARCH=riscv CROSS_COMPILE=riscv64-linux-gnu- make -j24
-$ cp arch/riscv/boot/Image ../riscv_support_dir/riscv64-Image
+$ cp arch/riscv/boot/Image ../riscv64-Image
 ```
 Booting the RISCV kernel
 ------------------------
-- The support_dir contains the disk image file. (riscv_diskimg.ext4)
-- Support_dir also contains a SBI loader.(fw_jump.elf). Riscv QEMU needs this to boot the kernel.
+- The riscv_diskimg.ext4 is the disk image file. 
+- SBI loader fw_jump.elf is necessary. Riscv QEMU needs this to boot the kernel.
 - Once the kernel is copied from the kernel directory , we must be ready to boot the kernel.
 ```
 riscv_support_dir$./start-riscv 
-```
-- Make sure to copy your kernel to the support folder "riscv_support_dir". 
+``` 
+- The ontents of the qemu boot. Fro explanation sake. Since the boot is a little different from traditional architectures.
 ```
 sudo 	qemu-system-riscv64 \
 	-machine virt -cpu rv64 -m 4G -nographic -s \
@@ -152,5 +182,5 @@ riscv $ cp ep_riscv ep
 ```
 - Now you can start testing the ep by executing the application in the 0th Node. (in the x86 VM in this example)
 
-Please continue to next page for trying popcorn on readl Hardware. 
+Please continue to next page for trying popcorn on real Hardware. 
 
