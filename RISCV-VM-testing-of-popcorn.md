@@ -33,8 +33,8 @@ Download the patch files and support files
 ------------------------------------------
 - Download following files and place them in the same directory on the host. 
 
-| Item              | Filename                  | URL                                                           |
-| ----------------- | ------------------------- | ------------------------------------------------------------- |
+| Item                      | Filename                          | URL                                                           |
+| ------------------------- | --------------------------------- | ------------------------------------------------------------- |
 | Popcorn Compiler Patch     | popcorn-compiler.diff     | https://drive.google.com/file/d/1QsdTbc9iwBlIBuCpPQRnNoE3sC_bNd2j |
 | RISCV kenel config      | riscv64-config                   | https://drive.google.com/file/d/1EKxnq8Jo4oIup9loN7Lf67uo157QmzfQ |
 | Popcorn Kernel patch      | popcorn-kernel.diff                   | https://drive.google.com/file/d/1eIBaIqbhBD1GnGcPR0uS6omkYl7Bk0zg |
