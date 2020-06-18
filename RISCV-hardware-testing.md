@@ -45,7 +45,14 @@ Make the following changes to your /etc/default/grub for safety , incase the ker
 
 Setting up the Sifive board
 ---------------------------
-If you do no want to do the 3 hour long build , the
+
+- Easy Way
+If you do no want to do the 3 hour long build , then use the *.rootfs.wic.gz file present in the riscv_support_dir. In this case just navigate to the riscv_support_drectory  and execute only this command.
+```
+$ zcat demo-coreip-cli-freedom-u540-*.rootfs.wic.gz | sudo dd of=/dev/sdd 
+    bs=512K iflag=fullblock oflag=direct conv=fsync status=progress
+```
+- Complex Way
 The following steps is for bbuilding the rootfs image yourself.This build takes around 75GB and 2-3 hours of compilation ,  dependin on your system power.
 - Yocto is used for building the kernel and ram-disk Image.
 - The yocto build structure will look like below
