@@ -106,7 +106,7 @@ $ git checkout v5.2.21
 $ patch -p1 < popcorn-kernel.diff
 $ cp riscv64-config .config
 $ make -j24
-
+```
 Compiling the popcorn RISCV kernel
 ----------------------------------
 - We are using the mainlin 5.2.21 kernel. Apply the patch popcorn-kernel.diff. 
@@ -164,7 +164,6 @@ After booting the x86 and riscv QEMU VMs, copy the npb applications into the VMs
 
 ```
 $cat etc/popcorn/nodes
-```
 10.4.4.100
 10.4.4.101
 ```
