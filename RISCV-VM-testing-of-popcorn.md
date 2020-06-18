@@ -164,9 +164,11 @@ After booting the x86 and riscv QEMU VMs, copy the npb applications into the VMs
 
 ```
 $cat etc/popcorn/nodes
+```
 10.4.4.100
 10.4.4.101
 ```
+
 - Copy the executables into the VMs
 ```
 $scp ep_riscv ep_x86-64 root@10.4.4.100
