@@ -31,7 +31,8 @@ $ sudo apt-get install build-essential libssl-dev libncursesw5-dev git curl bc
 ```
 Download the patch files and support files
 ------------------------------------------
-- Download the folder that contains the supporting files for booting riscv QEMU. 
+- Download the folder that contains the supporting files for booting riscv QEMU.
+Link <https://drive.google.com/drive/folders/19iFOXlO4LxH4IBAIlDx9iAGy46jJb8E6?usp=sharing> 
 
 Compile the RISCV QEMU 
 ----------------------
