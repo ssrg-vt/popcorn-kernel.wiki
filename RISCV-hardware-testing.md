@@ -5,7 +5,7 @@ Hardware required
 
 Download the patch files and support files
 ------------------------------------------
-- Download the folder that contains the supporting files for booting riscv QEMU. 
+- Download the folder that contains the supporting files for booting riscv QEMU. The "riscv_support_dir".
 
 Setting up the x86 Machine
 --------------------------
@@ -20,7 +20,7 @@ Setting up the x86 Machine
 - Now we have a basic .config file for the laptop.
 - After this open the .config file and disable all the following configurations
 ```
--- ARCH_SUPPORTS_POPCORN
+-- CONFIG_ARCH_SUPPORTS_POPCORN
 -- CONFIG_TRANSPARENT_HUGEPAGE
 -- CONFIG_SWAP 
 -- CONFIG_CMA 
@@ -45,6 +45,8 @@ Make the following changes to your /etc/default/grub for safety , incase the ker
 
 Setting up the Sifive board
 ---------------------------
+If you do no want to do the 3 hour long build , the
+The following steps is for bbuilding the rootfs image yourself.This build takes around 75GB and 2-3 hours of compilation ,  dependin on your system power.
 - Yocto is used for building the kernel and ram-disk Image.
 - The yocto build structure will look like below
 ```
