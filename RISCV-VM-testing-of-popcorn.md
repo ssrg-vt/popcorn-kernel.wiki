@@ -111,7 +111,18 @@ sudo 	qemu-system-riscv64 \
 	-object rng-random,filename=/dev/urandom,id=rng -device virtio-rng-device,rng=rng \
 	-append 'root=/dev/vda rw highres=off  console=ttyS0 earlycon=sbi '
 ```
- 
+Setting up messaging layer
+--------------------------
+
+Now execute the following command in both the machines:
+
+In the riscv VM :
+root@riscv:~# modprobe msg_socket
+
+In the x86 VM  :
+user@x86 # modprobe msg_socket
+- If all works fine you are set with environment.
+
 Testing the x86 <-> RISCV popcorn system
 ----------------------------------------
 After booting the x86 and riscv QEMU VMs, copy the npb applications into the VMs.
