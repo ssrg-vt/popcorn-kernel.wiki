@@ -156,6 +156,8 @@ user@x86 # modprobe msg_socket
 
 Testing the x86 <-> RISCV popcorn system
 ----------------------------------------
+_**Warning : You must ensure that the applications are present in identical locations in both machines.**_
+
 After booting the x86 and riscv QEMU VMs, copy the npb applications into the VMs.
 - Setup the messaging layer
 -- Create a folder /etc/popcorn in both VMs.
