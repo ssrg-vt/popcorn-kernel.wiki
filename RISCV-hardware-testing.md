@@ -7,7 +7,7 @@ Download the patch files and support files
 ------------------------------------------
 - Download the folder that contains the supporting files for booting riscv QEMU. 
 
-Setting up the x86 MAchine
+Setting up the x86 Machine
 --------------------------
 - We have to update the kernel in the laptop to v5.2.21. (Downgrade if the distro is up to date).
 - Follow the steps below to change the laptop kernel with popcorn sub system. 
@@ -87,7 +87,7 @@ Example:
      10.4.4.101
 This must be the file in both machines. Very imporrtant.
 10.4.4.100 --> Suppose x86 machine's IP is
-10.4.4.101 --> Suppose iscv board's IP is
+10.4.4.101 --> Suppose riscv board's IP is
 ```
 Setting up messaging layer
 --------------------------
@@ -105,7 +105,7 @@ Compiling applications for x86<-> riscv
 --------------------------------------
 - Refer this Wiki on how get the applications compiled for x86<-> riscv
    <https://github.com/ssrg-vt/popcorn-kernel/wiki/RISCV-testing-of-popcorn>
--The steps to follow in taht Wiki :
+-The steps to follow in that Wiki :
    1) Compiling the RISCV GNU toolchain
    2) Compiling the popcorn compiler with riscv support
    3) Compiling NPB applications for testing
