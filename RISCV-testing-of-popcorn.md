@@ -74,7 +74,7 @@ Compiling NPB applications for testing
 --------------------------------------
 - The riscv_support_dir contains NPB benchmarking suite. 
 - To compile the applications change the popcorn compiler path to the newly built compiler. 
-- This will compile the NPBB applications for all three arhitectures. (x86 , RISCV and ARM).
+- This will compile the NPBB applications for both the arhitectures. (x86 , RISCV).
 
 Compiling the popcorn RISCV kernel
 ----------------------------------
@@ -139,3 +139,6 @@ x86 $ cp ep_x86-64 ep
 riscv $ cp ep_riscv ep
 ```
 - Now you can start testing the ep by executing the application in the 0th Node. (in the x86 VM in this example)
+
+Please continue to next page for trying popcorn on readl Hardware. 
+
