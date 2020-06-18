@@ -6,6 +6,7 @@ Hardware required
 Download the patch files and support files
 ------------------------------------------
 - Download the folder that contains the supporting files for booting riscv QEMU. The "riscv_support_dir".
+Link --> <https://drive.google.com/drive/folders/19iFOXlO4LxH4IBAIlDx9iAGy46jJb8E6?usp=sharing>
 
 Setting up the x86 Machine
 --------------------------
