@@ -1,6 +1,6 @@
 When we try to set up the popcorn VMs on a laptop (w/ wireless NIC), [the bridge](https://github.com/ssrg-vt/popcorn-kernel/wiki/VM-Setup#set-up-the-host-network-interface) does not work well on my laptop. Instead, we can create a tap net for VM communication (as well as accessing the internet).
 
-Use the following script to create `tap0` and `tap1` interfaces and set up the iptable rules.
+Use the following script to create `tap0` and `tap1` interfaces and set up the iptable rules (replace `wlp59s0` in the iptables rule with your laptop's NIC name):
 ```
 sudo ip tuntap add mode tap tap0
 sudo ip addr add 10.2.0.1/24 dev tap0
@@ -13,7 +13,7 @@ sudo ip link set tap1 up
 sudo iptables -t nat -A POSTROUTING -o wlp59s0 -j MASQUERADE
 ```
 
-Use the following scripts to launch the x86 and arm QEMU VMs:
+Use the following scripts to launch the x86 and arm QEMU VMs (the following QEMU/VM boot scripts are slightly different from the QEMU script [here](https://github.com/ssrg-vt/popcorn-kernel/wiki/VM-Setup#set-up-x86-virtual-machine) and [here](https://github.com/ssrg-vt/popcorn-kernel/wiki/VM-Setup#set-up-arm-virtual-machine), as we use tap net):
 ```
 sudo qemu-system-x86_64 \
     -enable-kvm -cpu host -smp 2 -m 4096 -no-reboot -nographic \
