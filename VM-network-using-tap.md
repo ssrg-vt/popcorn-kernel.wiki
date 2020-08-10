@@ -11,6 +11,7 @@ sudo ip addr add 10.2.1.1/24 dev tap1
 sudo ip link set tap1 up
 
 sudo iptables -t nat -A POSTROUTING -o wlp59s0 -j MASQUERADE
+sudo sh -c "echo 1 > /proc/sys/net/ipv4/ip_forward"
 ```
 
 Use the following scripts to launch the x86 and arm QEMU VMs (the following QEMU/VM boot scripts are slightly different from the QEMU script [here](https://github.com/ssrg-vt/popcorn-kernel/wiki/VM-Setup#set-up-x86-virtual-machine) and [here](https://github.com/ssrg-vt/popcorn-kernel/wiki/VM-Setup#set-up-arm-virtual-machine), as we use tap net):
