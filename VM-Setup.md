@@ -201,7 +201,7 @@ Set up ARM virtual machine
 
 The overall procedure for ARM is very similar to that on x86. The only difference is, we need to cross-compile the ARM kernel from the host. To this end, install the crossbuild suite first, cross-compile the kernel, and boot the ARM VM using the kernel. https://wiki.debian.org/CrossToolchains describes the in-depth guide to install crossbuild suite in various Debian distributions. We will here follow the steps for Debian Jessie. Please refer to the Internet documents for installing the crossbuild toolchain on your Linux distribution.
 
-- On Ubuntu (x86-64), you can simply install the `gcc-aarch64-linux-gnu` package to get the toolchain. Congratulation!
+- On Ubuntu (x86-64), you can simply install the `gcc-aarch64-linux-gnu` package to get the toolchain. Congratulations!
 
 - *Note: at the time of this note, emdebian.org is down.* Thanks to cifranix for pointing this out.
 
