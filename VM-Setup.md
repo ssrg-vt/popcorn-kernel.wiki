@@ -152,6 +152,12 @@ $ cp linux-x86/kernel/popcorn/configs/config-x86_64-qemu linux-x86/.config
         - ARM should select `ARM64_4K_PAGES`  
         - PPC should use `CONFIG_PPC_4K_PAGES`.
 
+For this purpose, you can run:
+
+```
+$./update_config.sh
+```
+
 - Build the kernel:
 ```
 $ make -C linux-x86 -j 8
