@@ -123,6 +123,11 @@ eth0      Link encap:Ethernet  HWaddr 0c:c4:7a:de:c9:ca
 
 - Also, the host should be able to connect to the Internet as it was.
 
+Set up the host network interface for Netplan
+----------------------------------------------
+
+If you are using the new netplan daemon, you can update your file on /etc/netplan/*.yaml, add the ethernet and the bridge. You will need to do `sudo netplan generate` and `sudo netplan apply` after that.
+
 
 Set up x86 virtual machine
 --------------------------
