@@ -250,9 +250,8 @@ $ cp linux-arm/kernel/popcorn/configs/config-arm64-qemu linux-arm/.config
 
 - Crossbuild the kernel with `ARCH="arm64"`. If it fails to locate the compiler, edit `CROSS_CROSS_COMPILE` entry in `.config` (currently it is set to `aarch64-linux-gnu-`)
 ```
-$ ARCH="arm64" CROSS_COMPILE="gcc-aarch64-linux-gnu" make -C linux-arm -j 8
+$ ARCH="arm64" CROSS_COMPILE="aarch64-linux-gnu-" make -C linux-arm -j 8
 ```
-
 
 - In the meantime, let's install the qemu for arm:
 ```
