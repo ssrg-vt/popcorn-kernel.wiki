@@ -351,7 +351,7 @@ popcorn@x86:~$ sudo insmod ./msg_socket.ko
 - Let's do the same for the ARM VM:
 ```
 $ cp linux-x86/msg_layer/config.h linux-arm/msg_layer/
-$ ARCH="arm64" make -C linux-arm -j 8 msg_layer/msg_socket.ko
+$ ARCH="arm64" CROSS_COMPILE="aarch64-linux-gnu-" make -C linux-arm -j 8 msg_layer/msg_socket.ko
 $ scp linux-arm/msg_layer/msg_socket.ko popcorn@10.4.4.101:
 ```
 
