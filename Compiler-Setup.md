@@ -68,6 +68,7 @@ cg  ep  is  Makefile  migration_points.patch  sp
 ```
 $ make A    # Set the benchmark suite to run using workload A
 ```
+If you have problems in the linking stage, you probably need to update the Makefile to use the new `x86_64-popcorn-linux-gnu-ld.gold` instead of `ld.gold`.
 
 - Or `.setclass.sh {S | A | B}`
 ```
