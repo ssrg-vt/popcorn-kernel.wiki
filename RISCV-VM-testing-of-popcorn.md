@@ -86,6 +86,7 @@ Compiling the popcorn compiler with riscv support
 ```
 $ https://github.com/ssrg-vt/popcorn-compiler.git
 $ cd popcorn-compiler
+$ git checkout stable-3.7.1
 $ patch -p1 < popocorn-compiler.diff
 $ ./install_compiler.py --install-path=/path/to/install --install-all
 ```
