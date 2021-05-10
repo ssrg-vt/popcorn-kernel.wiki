@@ -133,4 +133,4 @@ _**Warning : You must ensure that the applications are present in identical loca
 Executing the applications on x86 <-> RISCV environment(Appication needs to be in identical locations in both  machines)
 ------------------------------------------------------------------------------------------------------------------------
 - Refer this Wiki on how to run the applications on x86<->riscv hardwares .
-  Link --> <https://github.com/ssrg-vt/popcorn-kernel/wiki/RISCV-VM-testing-of-popcorn/_edit#testing-the-x86---riscv-popcorn-system> 
+  Link --> <https://github.com/ssrg-vt/popcorn-kernel/wiki/RISCV-VM-testing-of-popcorn#testing-the-x86---riscv-popcorn-system> 
