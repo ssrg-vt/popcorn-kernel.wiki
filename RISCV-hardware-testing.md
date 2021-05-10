@@ -122,7 +122,7 @@ user@x86 # modprobe msg_socket
 Compiling applications for x86<-> riscv
 --------------------------------------
 _**Warning : You must ensure that the applications are present in identical locations in both machines.**_
-- Refer this Wiki on how get the applications compiled for x86<-> riscv
+- Refer this Wiki on how get the applications compiled for x86<->riscv
    <https://github.com/ssrg-vt/popcorn-kernel/wiki/RISCV-VM-testing-of-popcorn>
 
 -The steps to follow in that Wiki :
