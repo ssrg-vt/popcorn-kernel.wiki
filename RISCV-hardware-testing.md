@@ -128,7 +128,7 @@ _**Warning : You must ensure that the applications are present in identical loca
 -The steps to follow in that Wiki :
    1) Compiling the RISCV GNU toolchain. Link --> <https://github.com/ssrg-vt/popcorn-kernel/wiki/RISCV-VM-testing-of-popcorn/_edit#compiling-the-riscv-gnu-toolchain>
    2) Compiling the popcorn compiler with riscv support. Link --> <https://github.com/ssrg-vt/popcorn-kernel/wiki/RISCV-VM-testing-of-popcorn/_edit#compiling-the-popcorn-compiler-with-riscv-support>
-   3) Compiling NPB applications for testing --> <https://github.com/ssrg-vt/popcorn-kernel/wiki/RISCV-VM-testing-of-popcorn/_edit#compiling-npb-applications-for-testing>
+   3) Compiling NPB applications for testing --> <https://github.com/ssrg-vt/popcorn-kernel/wiki/RISCV-VM-testing-of-popcorn> --> <https://github.com/ssrg-vt/popcorn-kernel/wiki/RISCV-VM-testing-of-popcorn/_edit#compiling-npb-applications-for-testing>
 
 Executing the applications on x86 <-> RISCV environment(Appication needs to be in identical locations in both  machines)
 ------------------------------------------------------------------------------------------------------------------------
