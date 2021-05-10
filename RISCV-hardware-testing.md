@@ -123,12 +123,12 @@ Compiling applications for x86<-> riscv
 --------------------------------------
 _**Warning : You must ensure that the applications are present in identical locations in both machines.**_
 - Refer this Wiki on how get the applications compiled for x86<-> riscv
-   <https://github.com/ssrg-vt/popcorn-kernel/wiki/RISCV-testing-of-popcorn>
+   <https://github.com/ssrg-vt/popcorn-kernel/wiki/RISCV-VM-testing-of-popcorn>
 
 -The steps to follow in that Wiki :
-   1) Compiling the RISCV GNU toolchain. Link --> <https://github.com/ssrg-vt/popcorn-kernel/wiki/RISCV-VM-testing-of-popcorn#compiling-the-riscv-gnu-toolchain> --> <https://github.com/ssrg-vt/popcorn-kernel/wiki/RISCV-VM-testing-of-popcorn/_edit#compiling-the-riscv-gnu-toolchain>
-   2) Compiling the popcorn compiler with riscv support. Link --> <https://github.com/ssrg-vt/popcorn-kernel/wiki/RISCV-VM-testing-of-popcorn#compiling-the-popcorn-compiler-with-riscv-support> --> <https://github.com/ssrg-vt/popcorn-kernel/wiki/RISCV-VM-testing-of-popcorn/_edit#compiling-the-popcorn-compiler-with-riscv-support>
-   3) Compiling NPB applications for testing --> <https://github.com/ssrg-vt/popcorn-kernel/wiki/RISCV-VM-testing-of-popcorn#compiling-npb-applications-for-testing> --> <https://github.com/ssrg-vt/popcorn-kernel/wiki/RISCV-VM-testing-of-popcorn/_edit#compiling-npb-applications-for-testing>
+   1) Compiling the RISCV GNU toolchain. Link --> <https://github.com/ssrg-vt/popcorn-kernel/wiki/RISCV-VM-testing-of-popcorn#compiling-the-riscv-gnu-toolchain>
+   2) Compiling the popcorn compiler with riscv support. Link --> <https://github.com/ssrg-vt/popcorn-kernel/wiki/RISCV-VM-testing-of-popcorn#compiling-the-popcorn-compiler-with-riscv-support>
+   3) Compiling NPB applications for testing --> <https://github.com/ssrg-vt/popcorn-kernel/wiki/RISCV-VM-testing-of-popcorn#compiling-npb-applications-for-testing>
 
 Executing the applications on x86 <-> RISCV environment(Appication needs to be in identical locations in both  machines)
 ------------------------------------------------------------------------------------------------------------------------
