@@ -141,7 +141,7 @@ $ sudo apt-get install qemu-system-x86
 
 - Create a working directory for x86 kernel and set to use the pre-made kernel configuration:
 ```
-$ git clone popcorn-kernel.git linux-x86
+$ git clone https://github.com/ssrg-vt/popcorn-kernel.git linux-x86
 $ cp linux-x86/kernel/popcorn/configs/config-x86_64-qemu linux-x86/.config
 ```
 
@@ -244,7 +244,7 @@ $ sudo apt-get install crossbuild-essential-arm64
 
 - OK, let's prepare for the kernel source and config for ARM:
 ```
-$ git clone popcorn-kernel.git linux-arm
+$ git clone https://github.com/ssrg-vt/popcorn-kernel.git linux-arm
 $ cp linux-arm/kernel/popcorn/configs/config-arm64-qemu linux-arm/.config
 ```
 
