@@ -174,7 +174,7 @@ $cat etc/popcorn/nodes
 - Copy the executables into the VMs
 ```
 $scp ep_riscv ep_x86-64 root@10.4.4.100
-$scp ep_riscv ep_x86-64 root@10.4.4.100
+$scp ep_riscv ep_x86-64 root@10.4.4.101
 ```
 - In the x86 VM
 ```
