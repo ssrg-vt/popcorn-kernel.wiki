@@ -84,7 +84,7 @@ Compiling the popcorn compiler with riscv support
 -------------------------------------------------
 - Instructions to build popcorn-compiler. This build takes around one hour. 
 ```
-$ https://github.com/ssrg-vt/popcorn-compiler.git
+$ git clone https://github.com/ssrg-vt/popcorn-compiler.git
 $ cd popcorn-compiler
 $ git checkout stable-3.7.1
 $ patch -p1 < popocorn-compiler.diff
@@ -105,7 +105,7 @@ Compiling the popcorn x86 kernel
 $ git clone git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git
 $ git checkout v5.2.21
 $ patch -p1 < popcorn-kernel.diff
-$ cp riscv64-config .config
+$ cp config-x86_64-qemu .config
 $ make -j24
 ```
 Compiling the popcorn RISCV kernel
