@@ -170,6 +170,10 @@ $cat etc/popcorn/nodes
 10.4.4.100
 10.4.4.101
 ```
+**IMPORTANT DISCLAIMER : In both the machines all three binaries need to be present. Without this you cannot get the binaries to work. **
+**In x86 machine : app_x86-64 app_riscv . Copy the app_x86-64 as app.**
+**In riscv machine : app_riscv app_x86-64 . Copy the app_riscv as app. **
+**If you dont do this popcorn gods will haunt you. Booo !!!!!**
 
 - Copy the executables into the VMs
 ```
