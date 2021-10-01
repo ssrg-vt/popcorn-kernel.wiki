@@ -17,7 +17,7 @@ Glibc installation
 QEMU requires latest glibc. Changing the default glibc can be disastrous to the userspace and can result in bricked system. To avoid this,  install glib latest version using the following steps into a different directory. 
 ```
 mkdir ~/glibc_install; cd ~/glibc_install 
-wget http://ftp.gnu.org/gnu/glibc/glibc-2.48.tar.gz 
+wget "http://ftp.gnome.org/pub/gnome/sources/glib/2.48/glib-2.48.2.tar.xz"
 tar zxvf glibc-2.48.tar.gz 
 cd glibc-2.48 
 mkdir build 
