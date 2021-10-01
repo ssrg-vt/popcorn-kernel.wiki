@@ -18,7 +18,7 @@ QEMU requires latest glibc. Changing the default glibc can be disastrous to the 
 ```
 mkdir ~/glibc_install; cd ~/glibc_install 
 wget "http://ftp.gnome.org/pub/gnome/sources/glib/2.48/glib-2.48.2.tar.xz"
-tar zxvf glibc-2.48.tar.gz 
+tar xf glib-2.48.2.tar.xz 
 cd glibc-2.48 
 mkdir build 
 cd build 
