@@ -315,9 +315,9 @@ $ sudo qemu-system-ppc64 -machine pseries-2.1 -smp cores=1,threads=1 -m 2048 \
 Setup the Popcorn messaging layer
 ---------------------------------
 
-Popcorn Linux is comprised of many subsystems and a messaging module. The messaging module contains the network and system configurations (in this example, a machine at 10.4.4.100 is node 0, a machine at 10.4.4.101 is node 1), and the rest of Popcorn subsystems are initialized only after the messaging module is successfully loaded. When we insert the messaging module into the kernel, Popcorn identifies itself (e.g., I am node 0 on x86 as my IP address is 10.4.4.100) and establishes connections to all nodes in the cluster (node 1 in this case). Currently such configurations are hardcoded in the `ip_addresses[]` array in `msg_layer/config.h` in the source code. All kernels in the same Popcorn "cluster" should have the identical configuration.
+Popcorn Linux is comprised of many subsystems and a messaging module. The messaging module contains the network and system configurations (in this example, a machine at 10.4.4.100 is node 0, a machine at 10.4.4.101 is node 1), and the rest of Popcorn subsystems are initialized only after the messaging module is successfully loaded. When we insert the messaging module into the kernel, Popcorn identifies itself (e.g., I am node 0 on x86 as my IP address is 10.4.4.100) and establishes connections to all nodes in the cluster (node 1 in this case). Currently such configurations are hardcoded in the `ip_addresses[]` array in `msg_layer/config.h` in the source code in Popcorn4.4. Pocorn5.2's configuration is in `/etc/popcorn/nodes`. All kernels in the same Popcorn "cluster" should have the identical configuration.
 
-- Let check the configuration from `linux-x86/msg_layer/config.h`. Edit the IP addresses accordingly if you are using your IP address set:
+- (Popcorn Linux4.4 only) Let check the configuration from `linux-x86/msg_layer/config.h`. Edit the IP addresses accordingly if you are using your IP address set:
 ```{.c}
         ...
 const char *ip_addresses[] = {
@@ -325,6 +325,13 @@ const char *ip_addresses[] = {
     "10.4.4.101", /* arm address */
 }
         ...
+```
+
+- (Popcorn Linux5.2 only) Create a config file called "nodes" under "/etc/popcorn" on x86 server.
+```
+popcorn@x86:~$ cat /etc/popcorn/nodes
+10.4.4.100
+10.4.4.101
 ```
 
 - Compile the message layer module for x86:
@@ -354,6 +361,13 @@ popcorn@x86:~$ sudo insmod ./msg_socket.ko
 $ cp linux-x86/msg_layer/config.h linux-arm/msg_layer/
 $ ARCH="arm64" CROSS_COMPILE="aarch64-linux-gnu-" make -C linux-arm -j 8 msg_layer/msg_socket.ko
 $ scp linux-arm/msg_layer/msg_socket.ko popcorn@10.4.4.101:
+```
+
+- (Popcorn Linux5.2 only) Create a config file called "nodes" under "/etc/popcorn" on ARM server.
+```
+popcorn@arm:~$ cat /etc/popcorn/nodes
+10.4.4.100
+10.4.4.101
 ```
 
 
