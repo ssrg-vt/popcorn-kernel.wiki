@@ -38,8 +38,8 @@ $ sudo apt-get install build-essential libssl-dev libncursesw5-dev git curl bc
 | Item              | Filename                  | URL                                                           |
 | ----------------- | ------------------------- | ------------------------------------------------------------- |
 | Kernel source     | popcorn-kernel.tar.gz     | https://github.com/ssrg-vt/popcorn-kernel/archive/linux-4.4.137.tar.gz |
-| x86 VM image      | x86.img                   | https://drive.google.com/open?id=0B7RfKPGm2YZsaURxTVh5ZTMyTk0 |
-| arm VM image      | arm.img                   | https://drive.google.com/open?id=0B7RfKPGm2YZsaF9rdkZTLVAxX3M |
+| x86 VM image      | x86.img                   | https://drive.google.com/file/d/0B7RfKPGm2YZsaURxTVh5ZTMyTk0/view?usp=sharing&resourcekey=0-9mYvVcbEQdJ6lpavETXVVA |
+| arm VM image      | arm.img                   | https://drive.google.com/file/d/0B7RfKPGm2YZsaF9rdkZTLVAxX3M/view?usp=sharing&resourcekey=0-yFetJmokHSER3bBcAWcMRg |
 
 - The directory should be as follows:
 ```
