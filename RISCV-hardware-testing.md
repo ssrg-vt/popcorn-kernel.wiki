@@ -43,7 +43,7 @@ Setting up the x86 Machine
 ```
   $ make -j24
   $ sudo make modules_install
-  $ sude make install
+  $ sudo make install
   $ sudo update-grub
 ```
 Make the following changes to your /etc/default/grub for safety , incase the kernel is corrupted.
