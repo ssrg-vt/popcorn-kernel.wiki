@@ -20,7 +20,7 @@ Setting up the x86 Machine
 ```
   $ git clone git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git && cd linux
   $ git checkout v5.2.21
-  $ patch -p1 < popcorn-kernel.diff
+  $ patch -p1 < popcorn-kernel.patch
   (Use the right kconfig e.g., $cp kernel/popcorn/configs/config-x86_64-<HOST> .config)
   $ make oldconfig
 ```
