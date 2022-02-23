@@ -19,17 +19,17 @@ $ sudo apt-get install build-essential flex bison subversion cmake zip
 $ sudo apt-get install x86_64-linux-gnu-g++
 ```
 
-- Download following files and place them in the same directory on the host.
-
+- Download the popcorn compiler and NPB benchmarks, and place them in the same directory on the host.
+```
+$ git clone -b main --single-branch https://github.com/ssrg-vt/popcorn-compiler.git
+```
 | Item               | Filename                | URL                                      |
 | ------------------ | ----------------------- | ---------------------------------------- |
-| Compiler toolchain | popcorn-compiler-20180718.zip | https://drive.google.com/open?id=1mgO684vkVHEwCbOB1WOEdNe3ALJFOLPS |
 | Example - NPB      | NPB3.3-SER-C-FLAT.zip   | https://drive.google.com/open?id=1oyFep7igjRaJvl3nx7BRREphcF8Y1dvD |
 
 
-- Untar the compiler repository and look at the contents
+- Go to the compiler repository and look at the contents
 ```
-$ tar -xzf popcorn-compiler.tar.gz
 $ cd popcorn-compiler
 $ ls
 common  INSTALL  install_compiler.py  ISSUES  lib  patches  README  tool  util
