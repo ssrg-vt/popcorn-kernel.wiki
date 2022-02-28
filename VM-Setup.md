@@ -33,28 +33,20 @@ $ sudo apt-get update
 $ sudo apt-get install build-essential libssl-dev libncursesw5-dev git curl bc
 ```
 
-- Download following files and place them in the same directory on the host. Rename the kernel source file accordingly after downloading.
-
+- Retrieve the popcorn kernel source code and download the VM image files. Place them in the same directory on the host. Rename the kernel source file accordingly after downloading.
+```
+$ git clone --depth=1 -b main --single-branch https://github.com/ssrg-vt/popcorn-kernel.git linux-x86
+$ cp -r linux-x86 linux-arm/
+```
 | Item              | Filename                  | URL                                                           |
 | ----------------- | ------------------------- | ------------------------------------------------------------- |
-| Kernel source     | popcorn-kernel.tar.gz     | https://github.com/ssrg-vt/popcorn-kernel/archive/linux-4.4.137.tar.gz |
 | x86 VM image      | x86.img                   | https://drive.google.com/file/d/0B7RfKPGm2YZsaURxTVh5ZTMyTk0/view?usp=sharing&resourcekey=0-9mYvVcbEQdJ6lpavETXVVA |
 | arm VM image      | arm.img                   | https://drive.google.com/file/d/0B7RfKPGm2YZsaF9rdkZTLVAxX3M/view?usp=sharing&resourcekey=0-yFetJmokHSER3bBcAWcMRg |
 
 - The directory should be as follows:
 ```
 $ ls
-arm.img     popcorn-kernel.tar.gz   x86.img
-```
-
-- Unzipping the kernel source will give a bare git repository `popcorn-kernel.git`
-```
-$ tar -xzf popcorn-kernel.tar.gz
-```
-
-- You can also directly clone from the source from github:
-```
-$ git clone https://github.com/ssrg-vt/popcorn-kernel.git
+arm.img   x86.img    linux-arm    linux-x86
 ```
 
 Set up the host network interface
@@ -62,7 +54,7 @@ Set up the host network interface
 
 To provide network interfaces to the host and VMs at the same time, we make the host's NIC as a bridged interface and tap VMs' NICs to the bridged interface. We assume the host uses 10.4.4.10, x86 VM 10.4.4.100, and ARM VM 10.4.4.101 in 10.4.4.0/24 subnet. Change `address`, `netmask`, `gateway` and `dns-nameservers` fields accordingly if you want to use other IP addresses/subnet.
 
-(Note if you are running VMs on a laptop with wireless NIC, the bridge may not work well. You may want to set up the [VM network using tap](https://github.com/ssrg-vt/popcorn-kernel/wiki/VM-network-using-tap).)
+(**Note** if you are running VMs on a laptop with **wireless NIC**, the bridge may not work well. You may want to set up the [VM network using tap](https://github.com/ssrg-vt/popcorn-kernel/wiki/VM-network-using-tap).)
 
 - Install bridge-related utilities:
 ```
