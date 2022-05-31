@@ -36,7 +36,7 @@ common  INSTALL  install_compiler.py  ISSUES  lib  patches  README  tool  util
 ```
 
 
-- Install the Popcorn compiler toolchain. `/usr/local/popcorn` is the default path where the toolchain is installed. Change `<MYID>` with your login ID:
+- Install the Popcorn compiler toolchain. `/usr/local/popcorn` is the default path where the toolchain is installed. Change `<MYID>` with your login ID. If you're not using popcorn kernel `5.2`, please update the value of `kernel_version` in `install_compiler.py` accordingly.
 ```
 $ sudo mkdir -p /usr/local/popcorn
 $ sudo chown <MYID> /usr/local/popcorn
