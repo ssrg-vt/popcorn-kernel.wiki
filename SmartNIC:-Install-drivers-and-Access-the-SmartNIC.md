@@ -113,6 +113,10 @@ network:
             interfaces:
             - enp1s0f0
 ```
+- Apply network configuration
+```
+# netplan apply
+```
 ### Check the network configuration
 - Make sure the output of `ifconfig` command reflects `01-netcfg.yaml`'s  network configuration.
 ```
