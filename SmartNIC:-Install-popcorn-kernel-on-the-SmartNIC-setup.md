@@ -1,4 +1,4 @@
-# Run popcorn on the SmartNIC setup
+# Install and run popcorn-linux on the SmartNIC setup
 
 ## Overview
 
@@ -316,6 +316,9 @@ uname -r
 Congratulations! You have successfully installed the popcorn kernel on the host as well as the SmartNIC!
 
 - **Note**: You may choose to cross-compile the kernel for the SmartNIC on the Host.
+
+## Run NPB Benchmarks
+- Follow the instructions to run NPB benchmarks using the [Compiler Setup](https://github.com/ssrg-vt/popcorn-kernel/wiki/Compiler-Setup) guide.
 
 ## Notes
 - Make sure the firewall program `ufw` is not blocking `tmfifo_net0` or any other IPs
