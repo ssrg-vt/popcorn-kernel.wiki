@@ -748,6 +748,19 @@ if __name__ == '__main__':
 
     main(args)
 ```
+- Update popcorn system call numbers in `lib/musl-1.1.18/arch/x86_64/bits/syscall.h.in` based on the sycall numbers of the current (popcorn) kernel that you are using.
+Update the syscall numbers for the following syscalls:
+```
+__NR_sched_migrate
+__NR_propose_migration
+__NR_get_thread_status
+__NR_get_node_info
+```
+
+- Check for any differences in system call numbers. Verify that all syscall numbers from `lib/musl-1.1.18/arch/x86_64/bits/syscall.h.in` are the same as compared to the syscall table for the current (popcorn) kernel that you are using.
+
+- If they are different, update `lib/musl-1.1.18/arch/x86_64/bits/syscall.h.in` accordingly.
+
 - Install the Popcorn compiler toolchain. `/usr/local/popcorn` is the default path where the toolchain is installed. Change `<MYID>` with your login ID. If you're not using popcorn kernel `5.2`, please update the value of `kernel_version` in `install_compiler.py` accordingly.
 ```
 $ sudo mkdir -p /usr/local/popcorn
@@ -813,3 +826,10 @@ $ ./install_compiler.py --install-path <POPCORN PATH> --install-all --threads 8
 - Run [popcorn-openmp](https://github.com/ssrg-vt/popcorn-openmp) based on the respective README instructions.
 
 - **Note**: If you take this approach, your program will likely crash (during the compiler installation step) due to high memory usage. Start debugging from here.
+
+### Tips for Debugging
+- It is recommended that you start with "Approach 1" first because with that approach, you atleast have a working compiler and your program is running.
+- If you opt for "Approach 1", insert print statements in the source code of popcorn-openmp as well the source code of popcorn-compiler to identify the core issue which is causing the SmartNIC kernel to panic.
+- Make sure the syscall numbers are correct in all corresponding tables in `lib/musl-1.1.18/arch/` directory.
+- If you choose to proceed with "Approach 2", incrementally keep updating the `HEAD` of `openmp` branch to match the latest commit on `main` branch.
+- In case any step fails due to high memory usage, make sure this is not happening due to some other (external) program that is running on your machine.
