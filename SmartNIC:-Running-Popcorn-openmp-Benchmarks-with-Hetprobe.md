@@ -33,7 +33,7 @@ but may require installing alternate packages and some extra hacking.  It is
 
 ## Running the [popcorn-openmp](https://github.com/ssrg-vt/popcorn-openmp) benchmarks with hetprobe
 **Note**: Running [popcorn-openmp](https://github.com/ssrg-vt/popcorn-openmp) benchmarks with hetprobe on the latest popcorn kernel is still a work in progress. There are different approaches you could opt for in order to continue towards completing this objective:
-#### Approach 1: Use modified `install_compiler.py` script
+### Approach 1: Use modified `install_compiler.py` script
 - Remove the contents of `install_compiler.py` and use this instead:
 ```
 #!/usr/bin/env python2
@@ -766,7 +766,7 @@ $ ./install_compiler.py --install-path <POPCORN PATH> --install-all --threads 8
 
 - **Note**: If you try to run [popcorn-openmp](https://github.com/ssrg-vt/popcorn-openmp) benchmarks using this approach, you will face a kernel panic on SmartNIC. Start debugging from here.
 
-#### Approach 2: 
+### Approach 2: 
 - Clone the popcorn-compiler
 ```
 $ git clone https://github.com/ssrg-vt/popcorn-compiler.git
