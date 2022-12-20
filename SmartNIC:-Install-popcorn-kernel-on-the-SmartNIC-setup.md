@@ -313,9 +313,76 @@ $ sudo make install
 uname -r
 ```
 
-Congratulations! You have successfully installed the popcorn kernel on the host as well as the SmartNIC!
-
 - **Note**: You may choose to cross-compile the kernel for the SmartNIC on the Host.
+
+## Setup the Popcorn messaging layer
+- **Note**: Before we proceed, it is necessary to run these commands before loading the messaging layer module. Run these commands everytime before loading the messaging layer module.
+```
+$ sudo netplan apply
+$ sudo echo 1 | tee /proc/sys/net/ipv4/ip_forward
+$ sudo iptables -t nat -A POSTROUTING -o enp1s0f0 -j MASQUERADE
+$ sudo net.ipv4.conf.eno1.forwarding = 1
+$ sudo iptables -A FORWARD -o enp1s0f0 -j ACCEPT
+$ sudo iptables -A FORWARD -m state --state ESTABLISHED,RELATED -i enp1s0f0 -j ACCEPT
+```
+Turn the above mentioned set of commands into a script so that you can run it everytime before you load messaging layer module.
+
+- Messaging layer module
+Popcorn Linux is comprised of many subsystems and a messaging module. The messaging module contains the network and system configurations (in this example, a machine at 10.4.4.100 is node 0, a machine at 10.4.4.101 is node 1), and the rest of Popcorn subsystems are initialized only after the messaging module is successfully loaded. When we insert the messaging module into the kernel, Popcorn identifies itself (e.g., I am node 0 on x86 as my IP address is 10.4.4.100) and establishes connections to all nodes in the cluster (node 1 in this case). Currently such configurations are hardcoded in the `ip_addresses[]` array in `msg_layer/config.h` in the source code in Popcorn4.4. Pocorn5.2's configuration is in `/etc/popcorn/nodes`. All kernels in the same Popcorn "cluster" should have the identical configuration.
+
+- (Popcorn Linux4.4 only) Let check the configuration from popcorn-kernel/msg_layer/config.h. Edit the IP addresses accordingly if you are using your IP address set:
+```     ...
+const char *ip_addresses[] = {
+    "10.4.4.100", /* x86 address */
+    "10.4.4.101", /* arm address */
+}
+        ...
+```
+**Note**: Make the same changes to the `config.h` file on the SmartNIC as well.
+
+- (Popcorn Linux5.2 only) Create a config file called "nodes" under "/etc/popcorn" on x86 server.
+```
+popcorn@x86:~$ cat /etc/popcorn/nodes
+10.4.4.100
+10.4.4.101
+```
+
+- Compile the message layer module for x86:
+```
+$ make -j 8 msg_layer/msg_socket.ko
+        ...
+  LD [M]  msg_layer/msg_socket.ko
+```
+
+- Copy to module to home directory
+```
+$ cp msg_layer/msg_socket.ko ~
+```
+
+- Compile the message layer module for SmartNIC:
+```
+$ ARCH="arm64" CROSS_COMPILE="aarch64-linux-gnu-" make -j 8 msg_layer/msg_socket.ko
+        ...
+  LD [M]  msg_layer/msg_socket.ko
+```
+
+- Copy to module to SmartNIC's home directory
+```
+$ scp msg_layer/msg_socket.ko <username>@10.4.4.101:
+```
+
+- Load the module on Host (x86)
+```
+$ sudo insmod ./msg_socket.ko
+``` 
+
+- In a new terminal instance, load the module on SmartNIC (arm)
+```
+$ ssh <username>@10.4.4.101
+$ sudo insmod ./msg_socket.ko
+``` 
+
+Congratulations! You have successfully installed the popcorn kernel on the host as well as the SmartNIC and tested the setup!
 
 ## Run NPB Benchmarks
 - Follow the instructions to run NPB benchmarks using the [Compiler Setup](https://github.com/ssrg-vt/popcorn-kernel/wiki/Compiler-Setup) guide.
